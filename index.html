@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Li Yuxuan — Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#fff8ef;color:#5a4a5e;
+  font-family:"PingFang SC","Microsoft YaHei","Courier New",sans-serif;
+  overflow-x:hidden;cursor:none;
+  background-image:
+    radial-gradient(circle at 12% 18%,rgba(255,183,197,.28) 0 8px,transparent 9px),
+    radial-gradient(circle at 82% 12%,rgba(184,224,245,.30) 0 10px,transparent 11px),
+    radial-gradient(circle at 70% 78%,rgba(255,224,138,.28) 0 9px,transparent 10px),
+    radial-gradient(circle at 22% 86%,rgba(200,240,216,.30) 0 8px,transparent 9px);
+  background-size:320px 320px;
+}
+.cursor{position:fixed;left:0;top:0;width:20px;height:20px;background:#ffb7c5;border:3px solid #5a4a5e;border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+.cursor.big{width:46px;height:46px;background:#ffe08a}
+.cursor-dot{position:fixed;left:0;top:0;width:6px;height:6px;background:#5a4a5e;border-radius:50%;pointer-events:none;z-index:1000;transform:translate(-50%,-50%)}
+header{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;z-index:50;background:rgba(255,248,239,.88);backdrop-filter:blur(8px);border-bottom:3px dashed #ffd9e0}
+.logo{font-weight:bold;font-size:17px;letter-spacing:1px}
+.logo::before{content:"✿ ";color:#ffb7c5}
+header nav{display:flex;gap:14px}
+header a{color:#5a4a5e;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:99px}
+header a:hover{background:#ffd9e0}
+.pet-count{background:#ffe08a;border:2px solid #5a4a5e;border-radius:99px;padding:4px 10px;font-size:12px;box-shadow:3px 3px 0 #5a4a5e}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px 60px}
+.hello{background:#ffe08a;border:3px solid #5a4a5e;border-radius:99px;padding:8px 22px;font-size:14px;box-shadow:4px 4px 0 #5a4a5e;transform:rotate(-2deg);margin-bottom:22px}
+.hero h1{font-size:clamp(44px,10vw,110px);line-height:1.05;letter-spacing:2px;text-shadow:5px 5px 0 #ffd9e0}
+.hero h1 .hi{color:#ffb7c5}
+.hero .sub{margin-top:20px;font-size:clamp(14px,2vw,18px);color:#9a8aa0}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.tag{padding:6px 16px;border-radius:99px;font-size:13px;border:2px solid #5a4a5e;background:#fffdf8;box-shadow:3px 3px 0 #5a4a5e}
+.btn{display:inline-block;margin-top:30px;padding:14px 34px;border-radius:99px;background:#ffb7c5;color:#5a4a5e;border:3px solid #5a4a5e;box-shadow:5px 5px 0 #5a4a5e;font-size:17px;font-weight:bold;text-decoration:none}
+section{padding:90px 8vw}
+.section-title{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+.section-title .num{width:44px;height:44px;border-radius:50%;background:#ffe08a;border:3px solid #5a4a5e;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;box-shadow:3px 3px 0 #5a4a5e;transform:rotate(-6deg)}
+.section-title h2{font-size:clamp(26px,4.5vw,44px)}
+.playroom-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+.playroom{background:#fffdf8;border:3px solid #5a4a5e;border-radius:28px;padding:24px;box-shadow:8px 8px 0 #5a4a5e;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;text-align:center}
+.toy{border:3px solid #5a4a5e;border-radius:22px;background:#fff8ef;padding:14px 8px 10px}
+.toy:hover{background:#ffd9e0;transform:translateY(-6px)}
+.toy .emoji{font-size:42px;display:block}
+.toy .name{margin-top:8px;font-size:11px;color:#9a8aa0}
+.info-panel{background:#fffdf8;border:3px solid #5a4a5e;border-radius:24px;padding:22px;box-shadow:8px 8px 0 #5a4a5e}
+.info-panel .msg{font-size:14px;line-height:1.8;background:#ffd9e0;border:2px dashed #5a4a5e;border-radius:16px;padding:14px;min-height:96px}
+.cat{position:relative;width:88px;height:88px;margin:0 auto}
+.cat .head{position:absolute;inset:12px 6px 6px 6px;background:#f7d9c4;border:3px solid #5a4a5e;border-radius:50%}
+.cat .ear{position:absolute;top:2px;width:24px;height:24px;background:#f7d9c4;border:3px solid #5a4a5e;transform:rotate(45deg)}
+.cat .ear.l{left:12px}.cat .ear.r{right:12px}
+.cat .eye{position:absolute;top:40px;width:8px;height:8px;background:#5a4a5e;border-radius:50%}
+.cat .eye.l{left:26px}.cat .eye.r{right:26px}
+.cat .mouth{position:absolute;left:50%;top:54px;transform:translateX(-50%);width:16px;height:8px;border-bottom:3px solid #5a4a5e;border-radius:0 0 12px 12px}
+.cat.open .mouth{height:18px;background:#e84a6a;border:3px solid #5a4a5e;border-radius:12px}
+.cat.jump{animation:catJump .4s}
+@keyframes catJump{50%{transform:translateY(-14px)}}
+.heart{position:fixed;pointer-events:none;z-index:998;font-size:20px;animation:heartFly 1s forwards}
+@keyframes heartFly{to{opacity:0;transform:translate(-50%,-140px) scale(1.3)}}
+.about-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.about-card{background:#fffdf8;border:3px solid #5a4a5e;border-radius:28px;padding:32px;box-shadow:8px 8px 0 #5a4a5e}
+.about-card p{font-size:16px;line-height:1.9;margin-bottom:12px}
+.sticker-card{background:#b8e0f5;border:3px solid #5a4a5e;border-radius:24px;padding:26px;box-shadow:8px 8px 0 #5a4a5e}
+.sticker-card .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:2px dashed rgba(90,74,94,.35);font-size:14px}
+.sticker-card .row:last-child{border:none}
+.filter-row{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.filter-row button{font-family:inherit;font-size:13px;padding:8px 18px;border-radius:99px;border:2px solid #5a4a5e;background:#fffdf8}
+.filter-row button.active{background:#ffe08a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
+.card{background:#fffdf8;border:3px solid #5a4a5e;border-radius:24px;padding:14px;box-shadow:7px 7px 0 #5a4a5e;position:relative}
+.card:hover{transform:translateY(-8px);box-shadow:11px 11px 0 #5a4a5e}
+.card .pic img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #5a4a5e;border-radius:16px;display:block;background:#ffd9e0}
+.card .cap{display:flex;justify-content:space-between;margin-top:12px;font-size:13px}
+.card .no{background:#ffe08a;border:2px solid #5a4a5e;border-radius:99px;padding:2px 10px;font-weight:bold}
+.contact{background:#ffd9e0;border-top:3px dashed #5a4a5e;border-bottom:3px dashed #5a4a5e;text-align:center}
+.contact .big{display:inline-block;margin:16px 0;font-size:clamp(24px,4vw,42px);color:#5a4a5e;text-decoration:none;border-bottom:4px solid #5a4a5e}
+.contact .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:44px;text-align:left}
+.contact .box{background:#fffdf8;border:3px solid #5a4a5e;border-radius:20px;padding:20px;box-shadow:5px 5px 0 #5a4a5e}
+.lightbox{position:fixed;inset:0;background:rgba(90,74,94,.55);display:none;align-items:center;justify-content:center;padding:24px;z-index:200}
+.lightbox.open{display:flex}
+.lightbox .inner{background:#fffdf8;border:3px solid #5a4a5e;border-radius:24px;padding:22px;max-width:620px;width:100%;text-align:center;box-shadow:10px 10px 0 #5a4a5e}
+.lightbox img{width:100%;max-height:56vh;object-fit:contain;border:2px solid #5a4a5e;border-radius:16px}
+.lightbox button{font-family:inherit;font-size:14px;padding:10px 18px;border-radius:99px;border:3px solid #5a4a5e;background:#ffe08a;box-shadow:4px 4px 0 #5a4a5e;margin:4px}
+footer{text-align:center;padding:30px;font-size:13px;color:#9a8aa0}
+@media(max-width:760px){.about-wrap,.playroom-wrap{grid-template-columns:1fr}section{padding:70px 6vw}}
+</style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-dot"></div>
+<header>
+  <div class="logo">LI YUXUAN</div>
+  <nav><a href="#play">PLAY</a><a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#contact">CONTACT</a></nav>
+  <div class="pet-count">♡ <span id="petCount">0</span></div>
+</header>
+<section class="hero">
+  <div class="hello">Hi! Welcome to my little world ✿</div>
+  <h1>I'm <span class="hi">LI YUXUAN</span></h1>
+  <div class="sub">Creative Art, Class 1 · Illustration / Type Design</div>
+  <div class="tag-row">
+    <div class="tag">Illustration</div><div class="tag">Type Design</div>
+    <div class="tag">Hand-drawn</div><div class="tag">Warm colours</div>
+  </div>
+  <a class="btn" href="#works">See my works ♡</a>
+</section>
+<section id="play">
+  <div class="section-title"><div class="num">00</div><h2>Playroom · About My Works</h2></div>
+  <div class="playroom-wrap">
+    <div class="playroom">
+      <div class="toy" id="catToy"><div class="cat" id="cat"><div class="ear l"></div><div class="ear r"></div><div class="head"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div><div class="name">TAP THE CAT</div></div>
+      <div class="toy" id="lampToy"><span class="emoji" id="lampEmoji">💡</span><div class="name">LAMP</div></div>
+      <div class="toy" id="cupToy"><span class="emoji" id="cupEmoji">☕</span><div class="name">CUP</div></div>
+      <div class="toy" id="starToy"><span class="emoji" id="starEmoji">⭐</span><div class="name">STAR</div></div>
+      <div class="toy" id="flowerToy"><span class="emoji" id="flowerEmoji">🌷</span><div class="name">FLOWER</div></div>
+      <div class="toy" id="bubbleToy"><span class="emoji" id="bubbleEmoji">🫧</span><div class="name">BUBBLE</div></div>
+    </div>
+    <div class="info-panel">
+      <h3>WHAT YOU FOUND</h3>
+      <div class="msg" id="infoMsg">Tap a toy to learn about <b>LI YUXUAN</b>'s works, class and contact.</div>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <div class="section-title"><div class="num">01</div><h2>About Me</h2></div>
+  <div class="about-wrap">
+    <div class="about-card">
+      <p>Hi, I'm LI YUXUAN, a creative art student who loves drawing and type design.</p>
+      <p>I like warm colours, hand-drawn lines and small visual stories.</p>
+      <p>All my work is posted on Xiaohongshu — come and say hi!</p>
+    </div>
+    <div class="sticker-card">
+      <div class="row"><span>NAME</span><b>LI YUXUAN</b></div>
+      <div class="row"><span>CLASS</span><b>Creative Art, Class 1</b></div>
+      <div class="row"><span>FOCUS</span><b>Illustration / Type Design</b></div>
+      <div class="row"><span>DATE</span><b>18 DEC 2026 · Friday</b></div>
+    </div>
+  </div>
+</section>
+<section id="works">
+  <div class="section-title"><div class="num">02</div><h2>My Works</h2></div>
+  <div class="filter-row">
+    <button class="active" data-filter="all">ALL</button>
+    <button data-filter="illu">01—04 ILLUSTRATION</button>
+    <button data-filter="sketch">05—06 SKETCH</button>
+  </div>
+  <div class="grid">
+    <div class="card" data-type="illu" data-index="0"><div class="pic"><img src="1.jpg"></div><div class="cap"><span class="no">01</span><span>balloon & cat collage</span></div></div>
+    <div class="card" data-type="illu" data-index="1"><div class="pic"><img src="2.jpg"></div><div class="cap"><span class="no">02</span><span>colourful corner stall</span></div></div>
+    <div class="card" data-type="illu" data-index="2"><div class="pic"><img src="3.jpg"></div><div class="cap"><span class="no">03</span><span>fish stall BOOM</span></div></div>
+    <div class="card" data-type="illu" data-index="3"><div class="pic"><img src="4.jpg"></div><div class="cap"><span class="no">04</span><span>grey corner stall</span></div></div>
+    <div class="card" data-type="sketch" data-index="4"><div class="pic"><img src="5.jpg"></div><div class="cap"><span class="no">05</span><span>little angels</span></div></div>
+    <div class="card" data-type="sketch" data-index="5"><div class="pic"><img src="6.jpg"></div><div class="cap"><span class="no">06</span><span>rose arch</span></div></div>
+  </div>
+</section>
+<section id="contact" class="contact">
+  <div class="section-title" style="justify-content:center"><div class="num">03</div><h2>Let's Connect</h2></div>
+  <p>Thank you for playing ♡<br>Feel free to reach out anytime.</p>
+  <a class="big" href="tel:+8613895109336">+86 138 9510 9336</a>
+  <div class="grid3">
+    <div class="box"><small>XIAOHONGSHU</small><br><b>26138439555</b></div>
+    <div class="box"><small>RED ID</small><br><b>All my work is posted here</b></div>
+    <div class="box"><small>PHONE · CALL</small><br><b><a href="tel:+8613895109336">Tap to call ♡</a></b></div>
+  </div>
+</section>
+<footer>© 2027 LI YUXUAN · Made with care, one pixel at a time ✿</footer>
+<div class="lightbox" id="lightbox">
+  <div class="inner">
+    <img id="lbImg">
+    <p id="lbCap" style="margin:12px 0"></p>
+    <button onclick="prevPic()">Prev</button>
+    <button onclick="closePic()">Close</button>
+    <button onclick="nextPic()">Next</button>
+  </div>
+</div>
+<script>
+const cursor=document.querySelector('.cursor'),dot=document.querySelector('.cursor-dot');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.card,.toy').forEach(el=>{el.onmouseenter=()=>cursor.classList.add('big');el.onmouseleave=()=>cursor.classList.remove('big')});
+let count=0;
+function heart(x,y){const h=document.createElement('div');h.className='heart';h.textContent='♡';h.style.left=x+'px';h.style.top=y+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1000);count++;document.getElementById('petCount').textContent=count}
+const infoMsg=document.getElementById('infoMsg');
+const cat=document.getElementById('cat');
+cat.parentElement.onclick=e=>{cat.classList.add('open','jump');heart(e.clientX,e.clientY);infoMsg.innerHTML='<b>Work 01 · balloon & cat collage</b><br>A tall collage with yellow balloon and two cats having coffee.';setTimeout(()=>cat.classList.remove('open','jump'),600)};
+function bindToy(id,emoji,html){
+  const el=document.getElementById(id),e=el.querySelector('.emoji');let on=false;
+  el.onclick=ev=>{on=!on;e.textContent=on?emoji[1]:emoji[0];el.style.background=on?'#c8f0d8':'#fff8ef';heart(ev.clientX,ev.clientY);infoMsg.innerHTML=html}
+}
+bindToy('lampToy',['💡','🔅'],'<b>Work 02 · colourful corner stall</b><br>A bright little market corner.');
+bindToy('cupToy',['☕','🥤'],'<b>Creative Art, Class 1</b><br>LI YUXUAN · Illustration / Type Design · 18 DEC 2026');
+bindToy('starToy',['⭐','✨'],'<b>Work 05 · little angels</b><br>Two little dark-winged angels beside a little grave.');
+bindToy('flowerToy',['🌷','🌼'],'<b>Work 06 · rose arch</b><br>A person in front of a rose-covered archway.');
+bindToy('bubbleToy',['🫧','💭'],'<b>Work 03 & 04 · stalls</b><br>Fish stall BOOM and grey corner stall.');
+document.querySelectorAll('.filter-row button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter-row button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('.card').forEach(c=>c.style.display=(f==='all'||c.dataset.type===f)?'':'none')});
+const cap=['01 · balloon & cat collage','02 · colourful corner stall','03 · fish stall BOOM','04 · grey corner stall','05 · little angels','06 · rose arch'];
+let cur=0;
+function openPic(i){cur=i;document.getElementById('lbImg').src=(i+1)+'.jpg';document.getElementById('lbCap').textContent=cap[i];document.getElementById('lightbox').classList.add('open')}
+function closePic(){document.getElementById('lightbox').classList.remove('open')}
+function prevPic(){openPic((cur+5)%6)}
+function nextPic(){openPic((cur+1)%6)}
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openPic(+c.dataset.index));
+document.getElementById('lightbox').onclick=e=>{if(e.target.id==='lightbox')closePic()};
+</script>
+</body>
+</html>
